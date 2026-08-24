@@ -8,4 +8,7 @@ outputs/
 wandb/
 *.safetensors
 *.bin
+*.egg-info/
+.DS_Store
 .env
+
