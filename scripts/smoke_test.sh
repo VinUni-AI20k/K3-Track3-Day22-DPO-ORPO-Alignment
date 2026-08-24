@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-pref-lab validate data/sample_preferences.jsonl
-pref-lab evaluate --config configs/local.yaml
+source .venv/Scripts/activate
+python -m preference_lab.cli validate data/sample_preferences.jsonl
+python -c "from preference_lab.cli import app; app(['evaluate', 'configs/local.yaml'])"
 cat outputs/metrics.json
